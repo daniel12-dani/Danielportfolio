@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Daniel D. — Portfolio</title>
+  <meta name="description" content="Daniel D. — Electrical & Computer Engineering student. Embedded systems, Arduino, RFID, web apps.">
+  <style>
+    :root{
+      --bg:#f8fbff;
+      --card:#ffffff;
+      --accent:#0b66d1; /* blue */
+      --accent-2:#0f4fa8;
+      --muted:#6b7280;
+      --radius:12px;
+      --maxw:1100px;
+      --shadow: 0 8px 24px rgba(11,102,209,0.08), 0 2px 6px rgba(15,79,168,0.04);
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#0f1724;line-height:1.5}
+    .wrap{max-width:var(--maxw);margin:36px auto;padding:0 20px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px}
+    nav a{margin-left:18px;color:var(--accent-2);text-decoration:none;font-weight:600}
+
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;margin-top:28px}
+    .intro h1{margin:0;font-size:28px}
+    .intro p.lead{color:var(--muted);margin-top:10px}
+    .cta{margin-top:18px}
+    .btn{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--accent);color:white;text-decoration:none;font-weight:700;box-shadow:var(--shadow)}
+    .btn-outline{background:transparent;border:2px solid var(--accent);color:var(--accent);}
+
+    .card{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+
+    .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .skill{padding:8px 10px;border-radius:999px;background:#f1f8ff;border:1px solid rgba(11,102,209,0.06);font-weight:600;color:var(--accent-2);font-size:13px}
+
+    section.projects{margin-top:36px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .project{padding:14px;border-radius:10px;background:linear-gradient(180deg,white, #fbfdff);border:1px solid rgba(15,79,168,0.04)}
+    .project h3{margin:6px 0 6px}
+    .meta{font-size:13px;color:var(--muted)}
+    .project p{margin-top:8px;color:#233}
+
+    .about, .contact{margin-top:36px}
+    footer{margin-top:36px;padding:18px 0;color:var(--muted);text-align:center}
+
+    /* responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:560px){
+      nav{display:none}
+      .grid{grid-template-columns:1fr}
+      .logo{width:48px;height:48px}
+    }
+
+    /* small form */
+    form input, form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eefc;margin-top:8px}
+    form button{margin-top:8px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">DD</div>
+        <div>
+          <div style="font-weight:800">Daniel D.</div>
+          <div style="font-size:13px;color:var(--muted)">Electrical & Computer Engineering Student</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="intro">
+          <h1>Hi — I’m Daniel. I design embedded systems & build web apps.</h1>
+          <p class="lead">I’m an Electrical & Computer Engineering student focused on embedded systems, IoT, and full‑stack development. I combine hardware prototypes (Arduino, RFID, sensors) with web backends to build real solutions.</p>
+          <div class="cta">
+            <a class="btn" href="#projects">See my projects</a>
+            <a class="btn btn-outline" href="#contact" style="margin-left:10px">Hire / Contact</a>
+          </div>
+
+          <div id="skills" style="margin-top:18px">
+            <strong>Key skills</strong>
+            <div class="skills">
+              <div class="skill">Arduino</div>
+              <div class="skill">RFID & Keypad</div>
+              <div class="skill">C / C++</div>
+              <div class="skill">Python</div>
+              <div class="skill">Django</div>
+              <div class="skill">Java</div>
+              <div class="skill">HTML / CSS / JS</div>
+              <div class="skill">SQL</div>
+              <div class="skill">Proteus</div>
+              <div class="skill">ESP32</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card">
+          <h3>Contact</h3>
+          <p class="meta">Email</p>
+          <p style="margin:6px 0 0"><a href="mailto:danieldebele09@gmail.com">danieldebele09@gmail.com</a></p>
+          <p class="meta" style="margin-top:12px">Location</p>
+          <p>Addis Ababa, Ethiopia</p>
+
+          <div style="margin-top:12px">
+            <a class="btn" href="#contact">Message me</a>
+          </div>
+        </aside>
+      </section>
+
+      <section id="projects" class="projects">
+        <h2>Selected projects</h2>
+        <div class="grid">
+          <article class="project">
+            <h3>RFID + Keypad Door Lock System</h3>
+            <div class="meta">Arduino · RC522 · Servo · Proteus</div>
+            <p>Dual authentication door lock with RFID and keypad. Includes Proteus simulation, wiring diagrams and fail‑safe. (Code available on GitHub)</p>
+          </article>
+
+          <article class="project">
+            <h3>Digital Key Access System (Web + Hardware)</h3>
+            <div class="meta">Node / Django · Arduino · RFID</div>
+            <p>Admin portal for approving access, microcontroller interface for real doors, and approval workflow for key staff.</p>
+          </article>
+
+          <article class="project">
+            <h3>Student Management System Backend</h3>
+            <div class="meta">.NET / Java · Microservices · JWT</div>
+            <p>Full backend for managing students, courses, roles, and reports. Features real‑time token auth and role/permission management.</p>
+          </article>
+
+          <article class="project">
+            <h3>Ethiopian Calendar & Event App</h3>
+            <div class="meta">Java · Spring Boot · Android</div>
+            <p>Calendar system that supports Ethiopian calendar dates, events and notifications, plus event management backend.</p>
+          </article>
+
+          <article class="project">
+            <h3>Vehicle Rental Backend</h3>
+            <div class="meta">Java · Spring Boot · SQL</div>
+            <p>Backend APIs for vehicle rental with booking, return, billing and device handover tracking.</p>
+          </article>
+
+          <article class="project">
+            <h3>Smart Home Automation (Arduino)</h3>
+            <div class="meta">ESP32 · Sensors · MQTT</div>
+            <p>Prototype for sensor‑based home automation with remote control and simple scheduling.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="about" class="about">
+        <h2>About me</h2>
+        <div class="card">
+          <p>I am an ECE student with a passion for embedded systems and full‑stack software. I enjoy combining hardware (Arduino, RFID, servos) with backend systems (Django, Spring Boot, .NET) to create useful, real‑world applications. I also work on networking simulations (Packet Tracer) and desktop/proteus simulations.</p>
+        </div>
+      </section>
+
+      <section id="contact" class="contact">
+        <h2>Contact</h2>
+        <div class="card">
+          <p>If you want to collaborate or hire me for a project, send a message here or email me at <a href="mailto:your-email@example.com">your-email@example.com</a>.</p>
+          <form onsubmit="event.preventDefault(); alert('This is a demo form. Replace with a backend or mailto.');">
+            <label>Name</label>
+            <input placeholder="Your name" required>
+            <label>Email</label>
+            <input placeholder="you@example.com" required>
+            <label>Message</label>
+            <textarea rows="4" placeholder="What do you want to build?"></textarea>
+            <button class="btn" type="submit">Send message</button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>Built by Daniel D. • <a href="#">GitHub</a> • <a href="#">Download CV</a></div>
+    </footer>
+  </div>
+</body>
+</html>
